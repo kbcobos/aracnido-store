@@ -4,6 +4,8 @@ import java.net.URI;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,10 +35,11 @@ public class PedidoController {
         this.service = service;
     }
 
-    // POST /api/pedidos -> 201; 400 si falta stock; 404 si no existe usuario/producto
+    // POST /api/pedidos (requiere token) -> 201; 400 si falta stock; 404 si no existe usuario/producto
     @PostMapping("/pedidos")
-    public ResponseEntity<PedidoResponse> crear(@Valid @RequestBody PedidoRequest req) {
-        PedidoResponse creado = service.crear(req);
+    public ResponseEntity<PedidoResponse> crear(@Valid @RequestBody PedidoRequest req,
+                                                @AuthenticationPrincipal UserDetails usuario) {
+        PedidoResponse creado = service.crear(req, usuario.getUsername(), esAdmin(usuario));
         return ResponseEntity.created(URI.create("/api/pedidos/" + creado.id())).body(creado);
     }
 
@@ -46,8 +49,9 @@ public class PedidoController {
     }
 
     @GetMapping("/pedidos/{id}")
-    public PedidoResponse obtener(@PathVariable Long id) {
-        return service.obtener(id);
+    public PedidoResponse obtener(@PathVariable Long id,
+                                  @AuthenticationPrincipal UserDetails usuario) {
+        return service.obtener(id, usuario.getUsername(), esAdmin(usuario));
     }
 
     // PATCH /api/pedidos/1/estado   { "estado": "CONFIRMADO" }
@@ -59,7 +63,13 @@ public class PedidoController {
 
     // GET /api/usuarios/5/pedidos -> historial del usuario
     @GetMapping("/usuarios/{usuarioId}/pedidos")
-    public List<PedidoResponse> historial(@PathVariable Long usuarioId) {
-        return service.listarPorUsuario(usuarioId);
+    public List<PedidoResponse> historial(@PathVariable Long usuarioId,
+                                          @AuthenticationPrincipal UserDetails usuario) {
+        return service.listarPorUsuario(usuarioId, usuario.getUsername(), esAdmin(usuario));
+    }
+
+    private boolean esAdmin(UserDetails usuario) {
+        return usuario.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
     }
 }

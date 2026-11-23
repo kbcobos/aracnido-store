@@ -1,81 +1,121 @@
-### Requisitos: usuario con id 1 (ver usuarios.http) y productos con id 1 y 2
-### (los de DataLoader). Corré los bloques en orden y mirá el stock en
-### GET /api/productos entre uno y otro.
+### Login ADMIN (corré este bloque primero: guarda el token para los de abajo)
+# @name loginAdmin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
 
-### Crear pedido (201): queda PENDIENTE y descuenta stock
+{ "email": "admin@aracnido.com", "password": "admin1234" }
+
+### Login cliente (corré este bloque primero)
+# @name loginUser
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "peter@dailybugle.com", "password": "peter1234" }
+
+### Crear pedido como cliente (201): queda PENDIENTE y descuenta stock
 POST http://localhost:8080/api/pedidos
+Authorization: Bearer {{loginUser.response.body.token}}
 Content-Type: application/json
 
 {
-  "usuarioId": 1,
   "itemsPedido": [
     { "productoId": 1, "cantidad": 2 },
     { "productoId": 2, "cantidad": 1 }
   ]
 }
 
+### Sin token (401)
+POST http://localhost:8080/api/pedidos
+Content-Type: application/json
+
+{ "itemsPedido": [ { "productoId": 1, "cantidad": 1 } ] }
+
 ### Stock insuficiente (400)
 POST http://localhost:8080/api/pedidos
+Authorization: Bearer {{loginUser.response.body.token}}
 Content-Type: application/json
 
-{
-  "usuarioId": 1,
-  "itemsPedido": [ { "productoId": 1, "cantidad": 9999 } ]
-}
+{ "itemsPedido": [ { "productoId": 1, "cantidad": 9999 } ] }
 
-### Usuario inexistente (404)
+### Cliente intenta crear a nombre de otro usuario (403)
 POST http://localhost:8080/api/pedidos
+Authorization: Bearer {{loginUser.response.body.token}}
 Content-Type: application/json
 
-{
-  "usuarioId": 999,
-  "itemsPedido": [ { "productoId": 1, "cantidad": 1 } ]
-}
+{ "usuarioId": 1, "itemsPedido": [ { "productoId": 1, "cantidad": 1 } ] }
 
-### Pedido vacío / cantidad inválida (400 con detalle)
+### Admin crea a nombre de un usuario inexistente (404)
 POST http://localhost:8080/api/pedidos
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
-{
-  "usuarioId": 1,
-  "itemsPedido": []
-}
+{ "usuarioId": 999, "itemsPedido": [ { "productoId": 1, "cantidad": 1 } ] }
 
-### Listar todos los pedidos
+### Pedido vacío (400 con detalle)
+POST http://localhost:8080/api/pedidos
+Authorization: Bearer {{loginUser.response.body.token}}
+Content-Type: application/json
+
+{ "itemsPedido": [] }
+
+### Listar TODOS los pedidos (solo ADMIN)
 GET http://localhost:8080/api/pedidos
+Authorization: Bearer {{loginAdmin.response.body.token}}
 
-### Ver un pedido
+### Cliente intenta listar todos (403)
+GET http://localhost:8080/api/pedidos
+Authorization: Bearer {{loginUser.response.body.token}}
+
+### Ver un pedido propio
 GET http://localhost:8080/api/pedidos/1
+Authorization: Bearer {{loginUser.response.body.token}}
 
-### Historial del usuario 1
+### Historial propio (Peter = usuario 2)
+GET http://localhost:8080/api/usuarios/2/pedidos
+Authorization: Bearer {{loginUser.response.body.token}}
+
+### Historial de otro usuario siendo cliente (403)
 GET http://localhost:8080/api/usuarios/1/pedidos
+Authorization: Bearer {{loginUser.response.body.token}}
 
-### Confirmar (PENDIENTE -> CONFIRMADO)
+### Confirmar (solo ADMIN): PENDIENTE -> CONFIRMADO
 PATCH http://localhost:8080/api/pedidos/1/estado
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 { "estado": "CONFIRMADO" }
 
-### Transición inválida (CONFIRMADO -> ENTREGADO) (409)
+### Cliente intenta cambiar estado (403)
 PATCH http://localhost:8080/api/pedidos/1/estado
+Authorization: Bearer {{loginUser.response.body.token}}
+Content-Type: application/json
+
+{ "estado": "ENVIADO" }
+
+### Transición inválida CONFIRMADO -> ENTREGADO (409)
+PATCH http://localhost:8080/api/pedidos/1/estado
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 { "estado": "ENTREGADO" }
 
 ### Enviar
 PATCH http://localhost:8080/api/pedidos/1/estado
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 { "estado": "ENVIADO" }
 
 ### Entregar
 PATCH http://localhost:8080/api/pedidos/1/estado
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 { "estado": "ENTREGADO" }
 
-### Cancelar (probalo con otro pedido PENDIENTE: devuelve el stock)
+### Cancelar otro pedido PENDIENTE (devuelve el stock)
 PATCH http://localhost:8080/api/pedidos/2/estado
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 { "estado": "CANCELADO" }

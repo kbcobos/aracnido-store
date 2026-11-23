@@ -1,32 +1,30 @@
-### Listar usuarios
+### Login ADMIN (corré este bloque primero: guarda el token para los de abajo)
+# @name loginAdmin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@aracnido.com", "password": "admin1234" }
+
+### Listar usuarios (solo ADMIN)
 GET http://localhost:8080/api/usuarios
+Authorization: Bearer {{loginAdmin.response.body.token}}
 
-### Crear (201)
-POST http://localhost:8080/api/usuarios
-Content-Type: application/json
-
-{ "nombre": "Peter Parker", "email": "peter@dailybugle.com" }
-
-### Crear con email repetido (409)
-POST http://localhost:8080/api/usuarios
-Content-Type: application/json
-
-{ "nombre": "Otro Peter", "email": "PETER@dailybugle.com" }
-
-### Crear con email inválido (400)
-POST http://localhost:8080/api/usuarios
-Content-Type: application/json
-
-{ "nombre": "Miles", "email": "esto-no-es-un-email" }
+### Listar usuarios sin token (401)
+GET http://localhost:8080/api/usuarios
 
 ### Obtener uno
 GET http://localhost:8080/api/usuarios/1
+Authorization: Bearer {{loginAdmin.response.body.token}}
 
-### Actualizar
-PUT http://localhost:8080/api/usuarios/1
+### Actualizar nombre/email
+PUT http://localhost:8080/api/usuarios/2
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 { "nombre": "Peter B. Parker", "email": "peter@dailybugle.com" }
 
-### Eliminar (204)
-DELETE http://localhost:8080/api/usuarios/1
+### Eliminar (204; 409 si tiene pedidos)
+DELETE http://localhost:8080/api/usuarios/3
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+### El alta de usuarios es POST /api/auth/register (ver auth.http)

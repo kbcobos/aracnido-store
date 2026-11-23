@@ -4,3 +4,6 @@
 #
 # application-local.properties está en el .gitignore: nunca se sube a GitHub.
 spring.datasource.password=TU_CONTRASEÑA_DE_MYSQL
+
+# (Opcional) clave JWT propia, mínimo 32 caracteres. Si no la ponés, se usa la de desarrollo.
+# jwt.secret=poné-acá-una-clave-larga-y-secreta-de-32-caracteres-o-más

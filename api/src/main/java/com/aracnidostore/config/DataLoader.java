@@ -5,12 +5,17 @@ import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.aracnidostore.model.Categoria;
 import com.aracnidostore.model.Producto;
 import com.aracnidostore.repository.CategoriaRepository;
+import com.aracnidostore.model.Rol;
+import com.aracnidostore.model.Usuario;
 import com.aracnidostore.repository.ProductoRepository;
+import com.aracnidostore.repository.UsuarioRepository;
 
 /**
  * Carga datos de ejemplo la primera vez (si las tablas están vacías).
@@ -43,6 +48,30 @@ public class DataLoader {
                         new BigDecimal("35000.00"), 12, null, coleccion)
             ));
             System.out.println(">>> Datos de ejemplo cargados (3 categorías, 5 productos)");
+        };
+    }
+
+    /**
+     * Crea el usuario ADMIN (y un cliente de prueba) si no existen. Es
+     * independiente del catálogo: corre siempre y no duplica por email.
+     * Credenciales del admin: aracnido.admin.email / aracnido.admin.password.
+     */
+    @Bean
+    CommandLineRunner cargarUsuariosIniciales(UsuarioRepository usuarios, PasswordEncoder encoder,
+            @Value("${aracnido.admin.email}") String adminEmail,
+            @Value("${aracnido.admin.password}") String adminPassword) {
+        return args -> {
+            if (usuarios.findByEmailIgnoreCase(adminEmail).isEmpty()) {
+                usuarios.save(new Usuario("Administrador", adminEmail,
+                        encoder.encode(adminPassword), Rol.ADMIN));
+                System.out.println(">>> Usuario ADMIN creado: " + adminEmail);
+            }
+            String demo = "peter@dailybugle.com";
+            if (usuarios.findByEmailIgnoreCase(demo).isEmpty()) {
+                usuarios.save(new Usuario("Peter Parker", demo,
+                        encoder.encode("peter1234"), Rol.USER));
+                System.out.println(">>> Usuario demo creado: " + demo);
+            }
         };
     }
 }

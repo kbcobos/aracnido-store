@@ -32,12 +32,6 @@ public class UsuarioService {
     }
 
     @Transactional
-    public Usuario crear(UsuarioRequest req) {
-        validarEmailLibre(req.email(), null);
-        return repository.save(new Usuario(req.nombre().trim(), req.email().trim()));
-    }
-
-    @Transactional
     public Usuario actualizar(Long id, UsuarioRequest req) {
         Usuario u = obtener(id);
         validarEmailLibre(req.email(), id);

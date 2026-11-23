@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.aracnidostore.dto.PedidoRequest;
 import com.aracnidostore.dto.PedidoResponse;
+import com.aracnidostore.exception.AccesoDenegadoException;
 import com.aracnidostore.exception.PedidoNoEncontradoException;
 import com.aracnidostore.exception.ProductoNoEncontradoException;
 import com.aracnidostore.exception.StockInsuficienteException;
@@ -27,7 +28,9 @@ import com.aracnidostore.repository.ProductoRepository;
 import com.aracnidostore.repository.UsuarioRepository;
 
 /**
- * Lógica de pedidos. Devuelve PedidoResponse (DTO) y no la entidad.
+ * Lógica de pedidos. Devuelve PedidoResponse (DTO) y no la entidad: el
+ * armado del DTO ocurre dentro de la transacción, cuando las relaciones
+ * lazy (usuario, productos) todavía se pueden leer.
  */
 @Service
 public class PedidoService {
@@ -49,10 +52,15 @@ public class PedidoService {
         this.stockMinimo = stockMinimo;
     }
 
+    /**
+     * Crea un pedido PENDIENTE y descuenta el stock.
+     * Es todo-o-nada: si un producto no existe o no alcanza el stock, se
+     * lanza una excepción y @Transactional deshace todo, incluidos los
+     * descuentos de stock ya hechos a los productos anteriores.
+     */
     @Transactional
-    public PedidoResponse crear(PedidoRequest req) {
-        Usuario usuario = usuarioRepository.findById(req.usuarioId())
-                .orElseThrow(() -> new UsuarioNoEncontradoException(req.usuarioId()));
+    public PedidoResponse crear(PedidoRequest req, String email, boolean esAdmin) {
+        Usuario usuario = resolverDueno(req.usuarioId(), email, esAdmin);
 
         // Si el mismo producto viene repetido, se suman las cantidades.
         Map<Long, Integer> cantidades = new LinkedHashMap<>();
@@ -84,12 +92,22 @@ public class PedidoService {
     }
 
     @Transactional(readOnly = true)
-    public PedidoResponse obtener(Long id) {
-        return PedidoResponse.from(buscar(id));
+    public PedidoResponse obtener(Long id, String email, boolean esAdmin) {
+        Pedido pedido = buscar(id);
+        if (!esAdmin && !pedido.getUsuario().getEmail().equalsIgnoreCase(email)) {
+            throw new AccesoDenegadoException("Ese pedido no te pertenece");
+        }
+        return PedidoResponse.from(pedido);
     }
 
     @Transactional(readOnly = true)
-    public List<PedidoResponse> listarPorUsuario(Long usuarioId) {
+    public List<PedidoResponse> listarPorUsuario(Long usuarioId, String email, boolean esAdmin) {
+        if (!esAdmin) {
+            Usuario actual = usuarioActual(email);
+            if (!actual.getId().equals(usuarioId)) {
+                throw new AccesoDenegadoException("Solo podés ver tu propio historial de pedidos");
+            }
+        }
         if (!usuarioRepository.existsById(usuarioId)) {
             throw new UsuarioNoEncontradoException(usuarioId);
         }
@@ -112,6 +130,24 @@ public class PedidoService {
         }
         pedido.setEstado(nuevo);
         return PedidoResponse.from(pedido);
+    }
+
+    private Usuario usuarioActual(String email) {
+        return usuarioRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> new AccesoDenegadoException("El usuario del token ya no existe"));
+    }
+
+    /** Dueño del pedido: el del token; un ADMIN puede crearlo a nombre de otro usuario. */
+    private Usuario resolverDueno(Long usuarioId, String email, boolean esAdmin) {
+        Usuario actual = usuarioActual(email);
+        if (usuarioId == null || usuarioId.equals(actual.getId())) {
+            return actual;
+        }
+        if (!esAdmin) {
+            throw new AccesoDenegadoException("No podés crear pedidos a nombre de otro usuario");
+        }
+        return usuarioRepository.findById(usuarioId)
+                .orElseThrow(() -> new UsuarioNoEncontradoException(usuarioId));
     }
 
     private Pedido buscar(Long id) {

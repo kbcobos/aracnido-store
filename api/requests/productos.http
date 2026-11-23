@@ -1,4 +1,9 @@
-### Extensión "REST Client" de VS Code: clic en "Send Request" sobre cada bloque.
+### Login ADMIN (corré este bloque primero: guarda el token para los de abajo)
+# @name loginAdmin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@aracnido.com", "password": "admin1234" }
 
 ### Listar todos
 GET http://localhost:8080/api/productos
@@ -14,6 +19,7 @@ GET http://localhost:8080/api/productos/999
 
 ### Crear (201)
 POST http://localhost:8080/api/productos
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 {
@@ -27,6 +33,7 @@ Content-Type: application/json
 
 ### Crear con datos inválidos (400 con detalle por campo)
 POST http://localhost:8080/api/productos
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 {
@@ -37,6 +44,7 @@ Content-Type: application/json
 
 ### Actualizar
 PUT http://localhost:8080/api/productos/1
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 {
@@ -50,6 +58,7 @@ Content-Type: application/json
 
 ### Eliminar (204)
 DELETE http://localhost:8080/api/productos/6
+Authorization: Bearer {{loginAdmin.response.body.token}}
 
 ### Alerta: productos con stock bajo (usa el mínimo configurado, 5)
 GET http://localhost:8080/api/productos/stock-bajo
@@ -86,6 +95,7 @@ GET http://localhost:8080/api/productos/con-categoria
 
 ### Nombre repetido (409): ya existe "Máscara Arácnida" (también en minúsculas)
 POST http://localhost:8080/api/productos
+Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
 {
