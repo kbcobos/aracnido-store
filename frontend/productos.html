@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Productos · Arácnido Store</title>
+</head>
+<body>
+  <header id="navbar"></header>
+  <main class="contenedor">
+    <div class="encabezado">
+      <h1>Productos</h1>
+      <button id="nuevo" class="btn btn-rojo" type="button" hidden>Nuevo producto</button>
+    </div>
+    <div class="herramientas">
+      <label class="busqueda"><span class="solo-lector">Buscar por nombre</span>
+        <input id="buscar" type="search" placeholder="Buscar por nombre" autocomplete="off"></label>
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+    </div>
+    <section id="grilla" class="grilla" aria-live="polite"><p class="vacio">Cargando productos…</p></section>
+  </main>
+
+  <dialog id="dialogo" aria-labelledby="titulo-form">
+    <form id="form-producto" class="panel" method="dialog" novalidate>
+      <h2 id="titulo-form">Nuevo producto</h2>
+      <p id="aviso-form" class="aviso" role="alert" hidden></p>
+      <label>Nombre<input name="nombre" required maxlength="120"></label>
+      <label>Descripción<textarea name="descripcion" rows="3" maxlength="500"></textarea></label>
+      <div class="dos">
+        <label>Precio<input name="precio" type="number" step="0.01" min="0.01" required></label>
+        <label>Stock<input name="stock" type="number" step="1" min="0" required></label>
+      </div>
+      <label>Categoría<select name="categoriaId" required></select></label>
+      <label>URL de la imagen<input name="imagenUrl" type="url" maxlength="500" placeholder="https://…"></label>
+      <div class="acciones-form">
+        <button id="cancelar" class="btn btn-fantasma" type="button">Cancelar</button>
+        <button class="btn btn-rojo" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/productos.js"></script>
+</body>
+</html>

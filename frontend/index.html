@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Arácnido Store</title>
+</head>
+<body>
+  <header id="navbar"></header>
+  <main class="hero">
+    <svg class="tela" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M0 0 L400 400 M80 0 L320 400 M200 0 L200 400 M320 0 L80 400 M400 0 L0 400 M0 130 L400 270 M0 270 L400 130"/>
+        <path d="M200 200 m-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0 M200 200 m-85 0 a85 85 0 1 0 170 0 a85 85 0 1 0 -170 0 M200 200 m-135 0 a135 135 0 1 0 270 0 a135 135 0 1 0 -270 0 M200 200 m-190 0 a190 190 0 1 0 380 0 a190 190 0 1 0 -380 0"/>
+      </g>
+    </svg>
+    <div class="hero-texto">
+      <h1>Todo lo que necesitás para trepar paredes</h1>
+      <p>Trajes, lanzarredes y coleccionables para quienes se toman en serio el oficio de arácnido.</p>
+      <div class="hero-acciones">
+        <a class="btn btn-rojo" href="productos.html">Ver productos</a>
+        <a class="btn btn-fantasma" id="cta-cuenta" href="registro.html">Crear cuenta</a>
+      </div>
+    </div>
+  </main>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>if (leerSesion()) document.getElementById("cta-cuenta").remove();</script>
+</body>
+</html>
