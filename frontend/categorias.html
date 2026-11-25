@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Categorías · Arácnido Store</title>
+</head>
+<body>
+  <header id="navbar"></header>
+  <main class="contenedor">
+    <p id="sin-permiso" class="aviso" hidden>Esta sección es solo para administradores.</p>
+    <div id="contenido" hidden>
+      <div class="encabezado">
+        <h1>Categorías</h1>
+        <button id="nueva" class="btn btn-rojo" type="button">Nueva categoría</button>
+      </div>
+      <section id="lista" class="filas" aria-live="polite"><p class="vacio">Cargando categorías…</p></section>
+    </div>
+  </main>
+
+  <dialog id="dialogo" aria-labelledby="titulo-form">
+    <form id="form-categoria" class="panel" method="dialog" novalidate>
+      <h2 id="titulo-form">Nueva categoría</h2>
+      <p id="aviso-form" class="aviso" role="alert" hidden></p>
+      <label>Nombre<input name="nombre" required maxlength="80"></label>
+      <div class="acciones-form">
+        <button id="cancelar" class="btn btn-fantasma" type="button">Cancelar</button>
+        <button class="btn btn-rojo" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/categorias.js"></script>
+</body>
+</html>

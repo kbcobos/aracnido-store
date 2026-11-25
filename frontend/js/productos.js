@@ -70,10 +70,16 @@ function tarjeta(p) {
       el("h3", {}, p.nombre),
       el("p", { class: "descripcion" }, p.descripcion || ""),
       el("div", { class: "pie" }, el("strong", { class: "precio" }, moneda(p.precio)), stock),
-      admin ? el("div", { class: "acciones" },
-        el("button", { type: "button", class: "btn btn-fantasma", onclick: () => abrirForm(p) }, "Editar"),
-        el("button", { type: "button", class: "btn btn-peligro", onclick: () => borrar(p) }, "Eliminar")) : null
+      el("div", { class: "acciones" },
+        p.stock > 0 ? el("button", { type: "button", class: "btn btn-azul", onclick: () => agregar(p) }, "Agregar al carrito") : null,
+        admin ? el("button", { type: "button", class: "btn btn-fantasma", onclick: () => abrirForm(p) }, "Editar") : null,
+        admin ? el("button", { type: "button", class: "btn btn-peligro", onclick: () => borrar(p) }, "Eliminar") : null)
     ));
+}
+
+function agregar(p) {
+  if (agregarAlCarrito(p.id, 1, p.stock)) toast(`${p.nombre} agregado al carrito`);
+  else toast("Ya tenés en el carrito todo el stock disponible", "error");
 }
 
 function abrirForm(p) {

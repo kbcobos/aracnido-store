@@ -1,4 +1,3 @@
-/* Arácnido Store · tema oscuro. Negro azulado con rojo (acción) y azul (información). */
 :root {
   --fondo: #080b16;
   --panel: #0f1426;
@@ -103,3 +102,24 @@ dialog::backdrop { background: rgb(4 6 14 / .8); }
   .enlaces { order: 3; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Carrito y categorías */
+.btn-azul { background: var(--azul); color: #04112e; }
+.btn-azul:hover { background: #6b9dff; }
+.acciones { flex-wrap: wrap; }
+.contador { margin-left: .4rem; padding: 0 .45rem; min-width: 1.3rem; text-align: center; background: var(--rojo); color: #fff; border-radius: 99px; font-size: .8rem; font-weight: 600; }
+.contador[hidden] { display: none; }
+.suave { color: var(--suave); }
+.filas, .lineas { display: grid; gap: .8rem; }
+.fila, .linea { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--borde); border-left: 3px solid var(--azul); border-radius: 6px; padding: .9rem 1.1rem; }
+.fila-nombre { font: 800 1.4rem var(--fuente-titulo); }
+.linea-info { display: grid; flex: 1 1 12rem; }
+.cantidad { display: flex; align-items: center; gap: .5rem; }
+.cantidad .btn { padding: .35rem .8rem; }
+.num { min-width: 2rem; text-align: center; font-weight: 600; }
+.subtotal { min-width: 7rem; text-align: right; font: 800 1.3rem var(--fuente-titulo); }
+.resumen { margin-top: 1.5rem; max-width: 26rem; margin-left: auto; }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; }
+.total strong { font: 800 2rem var(--fuente-titulo); }
+.vacio-carrito, .confirmado { justify-items: start; }
+button:disabled.btn-fantasma { opacity: .4; cursor: not-allowed; }

@@ -1,9 +1,11 @@
 // Barra de navegación común. Se dibuja según haya sesión y según el rol.
-// Para sumar una página nueva, agregala a ENLACES.
+// Para sumar una página nueva, agregala a ENLACES (soloAdmin: true la oculta a los clientes).
 
 const ENLACES = [
   { texto: "Inicio", href: "index.html" },
   { texto: "Productos", href: "productos.html" },
+  { texto: "Categorías", href: "categorias.html", soloAdmin: true },
+  { texto: "Carrito", href: "carrito.html", carrito: true },
 ];
 
 (function dibujarNavbar() {
@@ -12,8 +14,10 @@ const ENLACES = [
   const sesion = leerSesion();
   const actual = location.pathname.split("/").pop() || "index.html";
 
-  const enlaces = ENLACES.map((e) =>
-    el("a", { href: e.href, class: e.href === actual ? "activo" : "", "aria-current": e.href === actual ? "page" : null }, e.texto)
+  const enlaces = ENLACES.filter((e) => !e.soloAdmin || sesion?.rol === "ADMIN").map((e) =>
+    el("a", { href: e.href, class: e.href === actual ? "activo" : "", "aria-current": e.href === actual ? "page" : null },
+      e.texto,
+      e.carrito ? el("span", { class: "contador", id: "contador-carrito" }, "0") : null)
   );
 
   const derecha = sesion
@@ -33,4 +37,14 @@ const ENLACES = [
       el("div", { class: "sesion" }, derecha)
     )
   );
+
+  function actualizarContador() {
+    const c = document.getElementById("contador-carrito");
+    if (!c) return;
+    const n = contarCarrito();
+    c.textContent = n;
+    c.hidden = n === 0;
+  }
+  window.addEventListener("carrito:cambio", actualizarContador);
+  actualizarContador();
 })();
