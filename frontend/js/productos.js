@@ -13,6 +13,8 @@ async function cargar() {
     const [productos, categorias] = await Promise.all([api("/productos"), api("/categorias")]);
     estado.productos = productos;
     estado.categorias = categorias;
+    const pre = Number(new URLSearchParams(location.search).get("categoria"));
+    if (estado.categoriaId === null && categorias.some((c) => c.id === pre)) estado.categoriaId = pre;
     dibujarFiltros();
     dibujarSelectCategorias();
     dibujar();

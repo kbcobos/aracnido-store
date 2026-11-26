@@ -1,10 +1,10 @@
 // Barra de navegación común. Se dibuja según haya sesión y según el rol.
-// Para sumar una página nueva, agregala a ENLACES (soloAdmin: true la oculta a los clientes).
 
 const ENLACES = [
   { texto: "Inicio", href: "index.html" },
   { texto: "Productos", href: "productos.html" },
   { texto: "Categorías", href: "categorias.html", soloAdmin: true },
+  { texto: "Pedidos", href: "pedidos.html", soloSesion: true },
   { texto: "Carrito", href: "carrito.html", carrito: true },
 ];
 
@@ -14,7 +14,7 @@ const ENLACES = [
   const sesion = leerSesion();
   const actual = location.pathname.split("/").pop() || "index.html";
 
-  const enlaces = ENLACES.filter((e) => !e.soloAdmin || sesion?.rol === "ADMIN").map((e) =>
+  const enlaces = ENLACES.filter((e) => (!e.soloAdmin || sesion?.rol === "ADMIN") && (!e.soloSesion || sesion)).map((e) =>
     el("a", { href: e.href, class: e.href === actual ? "activo" : "", "aria-current": e.href === actual ? "page" : null },
       e.texto,
       e.carrito ? el("span", { class: "contador", id: "contador-carrito" }, "0") : null)

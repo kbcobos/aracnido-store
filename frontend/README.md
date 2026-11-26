@@ -13,4 +13,4 @@ No abras los `.html` con doble clic (`file://`): el navegador bloquea las llamad
 - `css/styles.css`: tema oscuro (variables en `:root`)
 - `js/ui.js`: utilidades (crear elementos sin riesgo de XSS, moneda, avisos)
 - `js/api.js`: `api()` agrega el token JWT y traduce errores; sesión en `localStorage`
-- `js/navbar.js`: barra común (para sumar páginas, editá `ENLACES`)
+- `js/navbar.js`: barra común

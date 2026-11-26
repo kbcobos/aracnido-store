@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Pedidos · Arácnido Store</title>
+</head>
+<body>
+  <header id="navbar"></header>
+  <main class="contenedor">
+    <div class="encabezado"><h1 id="titulo">Mis pedidos</h1></div>
+    <p id="sin-sesion" class="aviso" hidden>Iniciá sesión para ver tus pedidos. <a href="login.html">Iniciar sesión</a></p>
+    <div id="filtros" class="filtros herramientas" role="group" aria-label="Filtrar por estado" hidden></div>
+    <section id="pedidos" class="pedidos" aria-live="polite"></section>
+  </main>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

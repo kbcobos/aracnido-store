@@ -43,7 +43,7 @@ a { color: var(--azul); }
 .btn:disabled { opacity: .55; cursor: wait; }
 
 /* Inicio */
-.hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: calc(100vh - 70px); padding: 3rem clamp(1rem, 6vw, 5rem); }
+.hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 72vh; padding: 3rem clamp(1rem, 6vw, 5rem); }
 .tela { position: absolute; right: -6%; top: 50%; transform: translateY(-50%); width: min(70vw, 760px); color: var(--azul); opacity: .28; pointer-events: none; }
 .hero-texto { position: relative; max-width: 34rem; }
 .hero-texto p { color: var(--suave); font-size: 1.15rem; margin: 1.2rem 0 1.8rem; }
@@ -123,3 +123,23 @@ dialog::backdrop { background: rgb(4 6 14 / .8); }
 .total strong { font: 800 2rem var(--fuente-titulo); }
 .vacio-carrito, .confirmado { justify-items: start; }
 button:disabled.btn-fantasma { opacity: .4; cursor: not-allowed; }
+
+/* Pedidos e inicio */
+.pedidos { display: grid; gap: 1.2rem; }
+.pedido { background: var(--panel); border: 1px solid var(--borde); border-left: 3px solid var(--azul); border-radius: 6px; padding: 1.1rem 1.3rem; display: grid; gap: .9rem; }
+.pedido-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.pedido-cab h2 { font-size: 1.6rem; }
+.pedido-cab p { margin: .2rem 0 0; }
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.items li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--borde); padding-bottom: .4rem; }
+.pedido-pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.pedido-pie .acciones { margin-top: 0; }
+.estado { padding: .2rem .8rem; border-radius: 99px; font-size: .85rem; font-weight: 600; border: 1px solid currentColor; }
+.estado-pendiente { color: #ffb347; }
+.estado-confirmado, .estado-enviado { color: var(--azul); }
+.estado-entregado { color: var(--ok); }
+.estado-cancelado { color: #ff7b88; }
+#catalogo-inicio h2 { font-size: 2rem; margin-bottom: 1rem; }
+#catalogo-inicio .separado { margin-top: 2.5rem; }
+.tarjeta-link { text-decoration: none; color: inherit; }
+.tarjeta-link:hover { border-color: var(--azul); }
