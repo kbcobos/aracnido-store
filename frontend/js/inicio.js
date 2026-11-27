@@ -17,7 +17,7 @@
 function mini(p) {
   const src = urlSegura(p.imagenUrl);
   return el("a", { class: "tarjeta tarjeta-link", href: "productos.html?categoria=" + (p.categoriaId ?? "") },
-    el("div", { class: "foto" }, src ? el("img", { src, alt: p.nombre, loading: "lazy" }) : null),
+    el("div", { class: "foto" }, imagenProducto(src, p.nombre)),
     el("div", { class: "cuerpo" },
       el("p", { class: "categoria" }, p.categoriaNombre || "Sin categoría"),
       el("h3", {}, p.nombre),

@@ -21,14 +21,28 @@ function moneda(n) {
   return formatoMoneda.format(Number(n));
 }
 
-/** Devuelve la URL solo si es http(s); si no, null (bloquea javascript: y similares). */
+/**
+ * Devuelve la ruta de imagen solo si es segura: una ruta local "img/archivo.jpg"
+ * (carpeta frontend/img) o una URL http(s). Bloquea javascript: y similares.
+ */
 function urlSegura(u) {
+  if (!u) return null;
+  const t = String(u).trim();
+  if (/^img\/[\w\-. ]+$/.test(t) && !t.includes("..")) return t;
   try {
-    const url = new URL(u);
+    const url = new URL(t);
     return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
   } catch {
     return null;
   }
+}
+
+/** <img> del producto; si el archivo no carga, se quita y queda el fondo decorativo. */
+function imagenProducto(src, alt) {
+  if (!src) return null;
+  const img = el("img", { src, alt, loading: "lazy" });
+  img.addEventListener("error", () => img.remove());
+  return img;
 }
 
 let temporizadorToast;
