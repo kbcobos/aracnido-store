@@ -37,15 +37,15 @@ public class DataLoader {
 
             productos.saveAll(List.of(
                 new Producto("Lanzarredes Mecánico", "Lanzarredes de muñeca con cartuchos recargables",
-                        new BigDecimal("45000.00"), 15, null, gadgets),
+                        new BigDecimal("45000.00"), 15, "img/lanzarredes.jpg", gadgets),
                 new Producto("Traje Arácnido Clásico", "Traje rojo y azul, talle ajustable",
-                        new BigDecimal("89000.00"), 8, null, trajes),
+                        new BigDecimal("89000.00"), 8, "img/traje.jpg", trajes),
                 new Producto("Máscara Arácnida", "Máscara con lentes ajustables",
-                        new BigDecimal("22000.00"), 20, null, trajes),
+                        new BigDecimal("22000.00"), 20, "img/mascara.jpg", trajes),
                 new Producto("Cartucho de Telaraña x3", "Pack de 3 cartuchos de repuesto",
-                        new BigDecimal("9500.00"), 3, null, gadgets),
+                        new BigDecimal("9500.00"), 3, "img/cartucho.jpg", gadgets),
                 new Producto("Figura Coleccionable Arácnido", "Figura articulada de 30 cm",
-                        new BigDecimal("35000.00"), 12, null, coleccion)
+                        new BigDecimal("35000.00"), 12, "img/figura.jpg", coleccion)
             ));
             System.out.println(">>> Datos de ejemplo cargados (3 categorías, 5 productos)");
         };
