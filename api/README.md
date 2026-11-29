@@ -57,7 +57,7 @@ En la carpeta [`requests/`](./requests) hay archivos `.http` con un ejemplo para
 
 **6. Correr los tests**
 
-Son 32 tests unitarios y no necesitan MySQL:
+Son 63 tests y no necesitan MySQL. Hay tests de la lógica (services, estados de pedido y JWT) y tests de los controladores (rutas, códigos de respuesta, validaciones y permisos), que simulan peticiones HTTP con `MockMvc`:
 
 ```
 mvn test
@@ -280,7 +280,7 @@ El código está en `src/main/java/com/aracnidostore/`, dividido en carpetas por
 Otros archivos importantes:
 
 - `src/main/resources/application.properties`: configuración.
-- `src/test/`: tests unitarios.
+- `src/test/`: tests unitarios y tests de controladores (`controller/`).
 - `requests/`: peticiones de ejemplo.
 
 Una petición recorre: controller, service, repository y MySQL. Los controladores devuelven DTOs y no las entidades directamente.
