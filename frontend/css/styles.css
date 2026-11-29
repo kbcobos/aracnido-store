@@ -13,6 +13,7 @@
   --fuente: "Figtree", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 1rem/1.55 var(--fuente); min-height: 100vh; }
 h1, h2, h3 { font-family: var(--fuente-titulo); font-weight: 800; line-height: 1.05; margin: 0; letter-spacing: .01em; }
 h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
@@ -64,7 +65,8 @@ a { color: var(--azul); }
 .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.4rem; }
 .tarjeta { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--borde); border-top: 3px solid var(--rojo); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%); }
 .foto { aspect-ratio: 4 / 3; background: var(--panel-2) radial-gradient(circle at 50% 50%, transparent 0 18%, #26325c55 18.5% 19.5%, transparent 20% 38%, #26325c55 38.5% 39.5%, transparent 40%); }
-.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto { position: relative; overflow: hidden; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .cuerpo { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem 1.2rem; flex: 1; }
 .categoria { margin: 0; color: var(--azul); font-size: .85rem; font-weight: 600; }
 .tarjeta h3 { font-size: 1.5rem; }
